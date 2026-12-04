@@ -45,8 +45,8 @@ model Order {
   createdAt    DateTime    @default(now())
   items        OrderItem[]
   userId       Int? // Buổi 09: người đặt (đơn cũ: trống)
-  paidAt       DateTime? // Buổi 11: lúc thanh toán VNPay thành công (trống = chưa trả)
-  payRef       String? // Buổi 11: mã giao dịch phía VNPay (vnp_TransactionNo)
+  paidAt       DateTime? // Buổi 11: lúc thanh toán MoMo thành công (trống = chưa trả)
+  payRef       String? // Buổi 11: mã giao dịch phía MoMo (transId)
   user         User?       @relation(fields: [userId], references: [id])
 }
 

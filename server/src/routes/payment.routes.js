@@ -9,13 +9,8 @@ const paySchema = z.object({
   code: z.string("Thiếu mã đơn").min(1, "Thiếu mã đơn"),
 });
 
-router.post(
-  "/vnpay",
-  requireAuth,
-  validate(paySchema),
-  ctrl.createVnpay,
-);
-router.get("/vnpay-return", ctrl.vnpayReturn); // trình duyệt quay về
-router.get("/vnpay-ipn", ctrl.vnpayIpn); // VNPay gọi server
+router.post("/momo", requireAuth, validate(paySchema), ctrl.createMomo);
+router.get("/momo-return", ctrl.momoReturn); // trình duyệt quay về
+router.post("/momo-ipn", ctrl.momoIpn); // máy chủ MoMo báo kết quả
 
 export default router;

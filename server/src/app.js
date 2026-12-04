@@ -11,7 +11,7 @@ import { notFound, errorHandler } from "./middlewares/errors.js";
 
 const app = express();
 // Buổi 11: Render/Vercel đứng sau "proxy" → tin header X-Forwarded-For để
-// req.ip là IP thật của khách (VNPay cần vnp_IpAddr)
+// req.ip là IP thật của khách (ghi log, chống spam…)
 app.set("trust proxy", 1);
 // Buổi 11: CLIENT_URL có thể gồm NHIỀU địa chỉ, cách nhau dấu phẩy, vd:
 // http://localhost:5173,https://dac-san-ca-mau.vercel.app
@@ -29,7 +29,7 @@ app.use("/api/products", productRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/auth", authRoutes);
-app.use("/api/payment", paymentRoutes); // Buổi 11 – VNPay sandbox (cộng điểm)
+app.use("/api/payment", paymentRoutes); // Buổi 11 – MoMo test (cộng điểm)
 app.use("/api/chat", chatRoutes); // Buổi 11 – chatbot AI (cộng điểm)
 
 app.use(notFound);
