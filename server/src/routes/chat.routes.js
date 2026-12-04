@@ -20,8 +20,9 @@ const chatSchema = z.object({
     )
     .min(1)
     .max(10)
+    // m[0]?. – mảng rỗng thì m[0] là undefined (đã bị .min(1) báo lỗi), không làm sập server
     .refine(
-      (m) => m[0].role === "user",
+      (m) => m[0]?.role === "user",
       "Tin đầu tiên phải của người dùng",
     ),
 });
