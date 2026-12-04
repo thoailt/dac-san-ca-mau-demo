@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Danh mục: một danh mục có NHIỀU sản phẩm (1-n)
+model Category {
+  id       Int       @id @default(autoincrement())
+  name     String    @unique
+  products Product[]
+}
+
+model Product {
+  id         Int      @id @default(autoincrement())
+  name       String
+  price      Int
+  stock      Int      @default(0)
+  unit       String   @default("")
+  image      String   @default("") // Buổi 08: đường dẫn ảnh
+  createdAt  DateTime @default(now())
+  categoryId Int
+  category   Category @relation(fields: [categoryId], references: [id])
+  orderItems OrderItem[]
+}
+
+enum OrderStatus {
+  PENDING
+  SHIPPING
+  DONE
+  CANCELLED
+}
+
+// Đơn hàng – sản phẩm là quan hệ n-n, đi qua bảng trung gian OrderItem
+model Order {
+  id           Int         @id @default(autoincrement())
+  code         String      @unique
+  customerName String
+  phone        String
+  address      String
+  total        Int
+  status       OrderStatus @default(PENDING)
+  createdAt    DateTime    @default(now())
+  items        OrderItem[]
+  userId       Int? // Buổi 09: người đặt (đơn cũ: trống)
+  paidAt       DateTime? // Buổi 11: lúc thanh toán VNPay thành công (trống = chưa trả)
+  payRef       String? // Buổi 11: mã giao dịch phía VNPay (vnp_TransactionNo)
+  user         User?       @relation(fields: [userId], references: [id])
+}
+
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  orderId   Int
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId Int
+  product   Product @relation(fields: [productId], references: [id])
+  qty       Int
+  price     Int // giá lúc mua (giá sản phẩm có thể đổi về sau)
+
+  @@unique([orderId, productId])
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+// Buổi 09: tài khoản – password lưu dạng BĂM (bcrypt)
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  name      String
+  role      Role     @default(USER)
+  createdAt DateTime @default(now())
+  orders    Order[]
+}

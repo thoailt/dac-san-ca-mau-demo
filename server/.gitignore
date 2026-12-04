@@ -1,0 +1,4 @@
+node_modules/
+.env
+# ảnh người dùng tải lên – không đưa lên GitHub
+uploads/
