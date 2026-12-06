@@ -40,3 +40,7 @@ npm run dev                   # mở http://localhost:5173
 ```
 
 Tài khoản mẫu (trên máy): **admin@camau.vn / admin123** (ADMIN) · **an@gmail.com / 123456** (USER).
+
+## Thanh toán MoMo (môi trường test)
+
+Dùng khóa test công khai của MoMo. Cổng MoMo test chặn (HTTP 403) máy chủ đặt ngoài Việt Nam, kể cả Render (Singapore), nên trên bản deploy nút thanh toán chỉ báo lỗi. Chạy thử thanh toán trên **localhost** (máy ở Việt Nam).

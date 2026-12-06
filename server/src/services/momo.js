@@ -74,7 +74,10 @@ export async function createPayment({
     console.error(`MoMo trả về HTTP ${res.status}:`, text.slice(0, 120));
     return {
       resultCode: -1,
-      message: `cổng MoMo trả về lỗi HTTP ${res.status}`,
+      message:
+        res.status === 403 // MoMo test chặn máy chủ đặt ngoài Việt Nam (vd Render)
+          ? "cổng MoMo test chặn máy chủ này (HTTP 403) – hãy chạy thử thanh toán trên localhost"
+          : `cổng MoMo trả về lỗi HTTP ${res.status}`,
     };
   }
 }
