@@ -45,7 +45,12 @@ export async function createPayment({
   });
   const res = await fetch(ENDPOINT, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      // Tường lửa của MoMo test chặn (403) một số User-Agent như "undici",
+      // "curl" – server trên Render từng bị 403 → tự đặt tên riêng
+      "User-Agent": "dac-san-ca-mau-server/1.0",
+    },
     body: JSON.stringify({
       partnerCode,
       requestId,
