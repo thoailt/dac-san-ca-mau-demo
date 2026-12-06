@@ -61,7 +61,17 @@ export async function createPayment({
       signature,
     }),
   });
-  return res.json(); // { resultCode: 0, payUrl, message, … }
+  // Đọc dạng chữ trước: khi bị chặn, MoMo trả trang HTML (vd 403) chứ không phải JSON
+  const text = await res.text();
+  try {
+    return JSON.parse(text); // { resultCode: 0, payUrl, message, … }
+  } catch {
+    console.error(`MoMo trả về HTTP ${res.status}:`, text.slice(0, 120));
+    return {
+      resultCode: -1,
+      message: `cổng MoMo trả về lỗi HTTP ${res.status}`,
+    };
+  }
 }
 
 // Dữ liệu MoMo gửi về (redirect của trình duyệt, IPN): tính lại chữ ký rồi so sánh
